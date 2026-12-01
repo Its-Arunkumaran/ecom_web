@@ -56,3 +56,28 @@ test('flight ends at the cart icon with shrinking and fading along a curved path
  const middle=frames[20].transform.match(/translate3d\(([-\d.]+)px, ([-\d.]+)px/);
  assert.ok(Number(middle[2])<(-555/2)-50,'The midpoint must lift above a straight-line flight');
 });
+import {parseViewRoute,findTrackedOrder,searchStores,validateInquiry} from './dist/view-utils.js';
+import {REFERENCE_CATEGORIES,STORES} from './dist/reference-data.js';
+
+test('native routes accept reloadable hashes and order confirmation deep links',()=>{
+ assert.deepEqual(parseViewRoute('#/track-order/?order=FM-123'),{view:'track-order',order:'FM-123'});
+ assert.equal(parseViewRoute('#/the-story').view,'the-story');
+ assert.equal(parseViewRoute('#shop').view,null);
+});
+test('tracking requires matching order ID and billing email',()=>{
+ const order={id:'FM-123',email:'shopper@example.test'};
+ assert.equal(findTrackedOrder([order],' fm-123 ',' SHOPPER@example.test '),order);
+ assert.equal(findTrackedOrder([order],'FM-123','other@example.test'),null);
+ assert.equal(findTrackedOrder([order],'','shopper@example.test'),null);
+});
+test('reference categories and stores remain complete and searchable',()=>{
+ assert.equal(REFERENCE_CATEGORIES.length,18);assert.equal(new Set(REFERENCE_CATEGORIES.map(c=>c.id)).size,18);
+ assert.equal(STORES.length,7);assert.equal(searchStores(STORES,'nanganallur')[0].name,'Nanganallur');
+ assert.equal(searchStores(STORES,'600 061').length,1);
+ assert.equal(searchStores(STORES,'no-such-store').length,0);
+});
+test('inquiries reject invalid or oversized input before local saving',()=>{
+ const valid={name:'Demo Visitor',email:'visitor@example.test',subject:'Grinding',message:'A fictional demo inquiry.'};
+ assert.equal(validateInquiry(valid),'');
+ for(const change of [{name:' '},{email:'bad'},{subject:' '},{message:'short'},{message:'x'.repeat(2001)}])assert.ok(validateInquiry({...valid,...change}));
+});

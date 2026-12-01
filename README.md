@@ -12,6 +12,10 @@ Ember Modern is declared as a locally installed font, with Aptos/Segoe UI/Arial 
 
 ## Demo features
 
+Four native hash routes provide the category directory (`#/our-categories`, 18 categories), brand story (`#/the-story`, six approved official photographs with a keyboard-accessible lightbox), order lookup (`#/track-order`, order ID plus billing email), and store/contact view (`#/contact-us`, seven listed stores, phone links, store search and embedded Google Maps). Header, footer and mobile drawer navigation stay inside the application. Sections use scroll reveals with reduced-motion support.
+
+Tracking reads orders saved in this browser and clearly distinguishes demo confirmation from payment or shipment. Contact drafts and inquiry receipts are saved locally; the form does not send messages. Store phone links are the real-contact option. Reference content and addresses are a snapshot, not a live integration.
+
 Cart, exact variant pricing, quantity controls, FRESH10 promo (10%, capped at ₹150), delivery calculation, favorites, product quick view, all category filters, live search, sorting, catalog pagination, sign-up/login, editable profiles, order history and a three-step checkout with confirmation. Data persists under `freshmillers:v1:*` in localStorage. Passwords use PBKDF2-SHA256 with a per-account salt and 100,000 iterations. Dialogs support keyboard focus trapping, Escape and background scroll lock.
 
 Product-card additions morph the grey plus into a lime quantity stepper and fly a cloned thumbnail along a curved path into the header bag icon. Each landing updates the red count badge and pulses the bag. Cart data and steppers update immediately; concurrent flights settle independently. Reduced-motion preferences skip the flight and pulse, and resize/visibility changes clean up active thumbnails without losing cart updates.

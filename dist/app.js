@@ -50,7 +50,7 @@ function flyForAddition(button,id,vi){
  const v=product(id)?.variants[vi],qty=cart.find(l=>l.id===id&&l.variant===vi)?.qty||0;
  if(v?.inStock&&qty<99)cartMotion.flyFrom(button);
 }
-function renderFeatured(){$('#featured-grid').innerHTML=featuredIds.slice(0,4).map((id,i)=>product(id)?card(product(id),i):'').join('')}
+function renderFeatured(){$('#featured-grid').innerHTML=featuredIds.slice(0,6).map((id,i)=>product(id)?card(product(id),i):'').join('')}
 function renderCatalog(){
  const filtered=filterProducts(products,{query,category,sort,featured:featuredIds});
  $('#catalog-total').textContent=`${filtered.length} fresh finds`;
@@ -88,7 +88,7 @@ function renderCart(){
  contentOverlay(drawer(`Your bag <span>${ls.reduce((n,l)=>n+l.qty,0)}</span>`,body,foot),true);
 }
 function openCart(){openOverlay('cart');renderCart()}
-function renderFavorites(){const favs=favorites.map(product).filter(Boolean);contentOverlay(drawer(`Saved goodness <span>${favs.length}</span>`,favs.length?`<p style="font-size:13px;color:#7b886e;margin-bottom:25px">All your little favourites, in one place.</p><div class="product-grid" style="grid-template-columns:1fr 1fr;gap:25px 15px">${favs.map(card).join('')}</div>`:empty('Keep the good ones close.','Tap a heart on any product to save it here.','heart')),true)}
+function renderFavorites(){const favs=favorites.map(product).filter(Boolean);contentOverlay(drawer(`Saved goodness <span>${favs.length}</span>`,favs.length?`<p class="favorites-intro">All your little favourites, in one place.</p><div class="product-grid favorites-grid">${favs.map(card).join('')}</div>`:empty('Keep the good ones close.','Tap a heart on any product to save it here.','heart')),true)}
 function openFavorites(){openOverlay('favorites');renderFavorites()}
 function renderQuick(id){const p=product(id);if(!p)return;const vi=variantIndex(id),v=p.variants[vi],fav=favorites.includes(id);contentOverlay(`<section class="modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title">${closeButton()}<div class="quick-view"><div class="quick-image"><img src="${p.image}" alt="${esc(p.name)}"></div><div class="quick-details"><p class="eyebrow modal-eyebrow">${esc(CATEGORIES[p.categories[0]]||'FreshMillers pantry')}</p><h2 id="dialog-title">${esc(p.name)}</h2><p class="description">${esc(p.description||'Explore this FreshMillers pantry product. Product details will be added when supplied by the brand.')}</p><span class="price" id="quick-price">${v?money(v.price):'Currently unavailable'}</span>${p.variants.length?`<p class="pack-label">A little or a lot? Pick your pack.</p><div class="pack-options">${p.variants.map((v,i)=>`<button class="pack-option ${i===vi?'selected':''}" data-action="pack" data-id="${id}" data-variant="${i}" aria-pressed="${i===vi}" ${!v.inStock?'disabled':''}>${esc(formatPack(v.label))}</button>`).join('')}</div>`:''}<div class="quick-actions"><button class="button button-dark" data-action="quick-add" data-id="${id}" ${!v?.inStock?'disabled':''}>${v?.inStock?'Add to your bag':'Currently unavailable'} <span>+</span></button><button class="icon-button favorite-button ${fav?'is-favorite':''}" style="position:static" data-action="favorite" data-id="${id}" aria-pressed="${fav}" aria-label="${fav?'Remove from':'Save to'} favorites">${icon('heart')}</button></div><p class="stock-note">${v?.inStock?'Official product · selected pack price shown':'This product is not currently available to order.'}</p></div></div></section>`)}
 function openQuick(id){openOverlay('quick',id);renderQuick(id)}

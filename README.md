@@ -6,6 +6,8 @@ The app bundles the official brand logo and 180 genuine product images with impo
 
 Motion follows the supplied reference's sticky navigation, staggered grids, inline quantity transitions, and soft banner composition using CSS and IntersectionObserver. Reduced-motion preferences are respected. No third-party animation dependency is needed.
 
+The compact stylesheet uses six product columns from 1024px upward (featured, catalog and expanded Favorites), four columns on smaller tablets, three on narrow tablets, and two on phones. Featured content contains six products. Image heights, card controls, section spacing, banners, navigation and dialogs use the same denser scale.
+
 Ember Modern is declared as a locally installed font, with Aptos/Segoe UI/Arial fallbacks. No Ember font file or license was supplied. A licensed webfont can later be added to assets and the `@font-face` rule updated.
 
 ## Demo features

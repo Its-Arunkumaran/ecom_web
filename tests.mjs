@@ -60,6 +60,23 @@ import {parseViewRoute,findTrackedOrder,searchStores,validateInquiry} from './di
 import {REFERENCE_CATEGORIES,STORES} from './dist/reference-data.js';
 import {FAME_DATA} from './dist/fame-data.js';
 import {filterReviews} from './dist/wall-of-fame.js';
+import {launchProducts} from './dist/new-launches.js';
+
+test('New Launches matches all eight reference products and starting prices',()=>{
+ const expected={'arisi-vadagam-mix':38.7,'ayush-powder':93,'dai-add-on':136.3,'jack-fruit-flour':83.2,'makhana-malt':175.3,'moringa-powder':83.2,'mustard-powder':37,'pana-kilangu-powder':90.3};
+ const launches=launchProducts(products);assert.equal(launches.length,8);
+ assert.equal(parseViewRoute('#/product-category/new-launches/').view,'product-category/new-launches');
+ assert.deepEqual(launches.map(p=>p.id).sort(),Object.keys(expected).sort());
+ for(const p of launches){assert.equal(p.variants[0].price,expected[p.id]);assert.equal(p.variants.length,2)}
+});
+test('New Launches composes search, sorting and availability within its category',()=>{
+ assert.equal(launchProducts(products,{query:'MAKHANA'})[0].id,'makhana-malt');
+ assert.equal(launchProducts(products,{sort:'price-asc'})[0].id,'mustard-powder');
+ assert.equal(launchProducts(products,{sort:'price-desc'})[0].id,'makhana-malt');
+ assert.equal(launchProducts(products,{query:'no-such-product'}).length,0);
+ const synthetic=[{id:'a',name:'A',description:'',categories:['new-launches'],variants:[{price:5,inStock:false}]},{id:'b',name:'B',description:'',categories:['new-launches'],variants:[{price:8,inStock:true}]}];
+ assert.deepEqual(launchProducts(synthetic,{inStock:true}).map(p=>p.id),['b']);
+});
 
 test('Wall of Fame preserves the complete imported review and media collection',async()=>{
  assert.equal(parseViewRoute('#/wall-of-fame-2').view,'wall-of-fame-2');

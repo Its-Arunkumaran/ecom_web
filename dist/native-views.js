@@ -1,13 +1,14 @@
+import {renderNewLaunches} from './new-launches.js';
 import {STORY_CONTENT} from './story-content.js';
 import {renderWallOfFame} from './wall-of-fame.js';
 import {REFERENCE_CATEGORIES,STORES} from './reference-data.js';
 import {parseViewRoute,findTrackedOrder,searchStores,validateInquiry} from './view-utils.js';
 
-export function createNativeViews({getProducts,getCategories,getOrders,getUser,onCategory,read,write,esc,money,closeOverlay,icon}){
+export function createNativeViews({getProducts,getCategories,getOrders,getUser,onCategory,read,write,esc,money,closeOverlay,icon,card}){
  const host=document.querySelector('#native-views'),storefront=document.querySelector('#storefront-view');
  const $=(s,root=host)=>root.querySelector(s);
- let active=null,lastHash=null,gallery=[],photoIndex=0,selectedStore=STORES[0].id;
- const titles={'our-categories':'Our pantry','the-story':'Our story','track-order':'Track your order','contact-us':'Our stores & contact','wall-of-fame-2':'Wall of Fame'};
+ let active=null,lastHash=null,gallery=[],photoIndex=0,selectedStore=STORES[0].id,launchView=null;
+ const titles={'our-categories':'Our pantry','the-story':'Our story','track-order':'Track your order','contact-us':'Our stores & contact','wall-of-fame-2':'Wall of Fame','product-category/new-launches':'New Launches'};
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});
  const date=value=>new Date(value).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
  const breadcrumb=label=>`<nav class="view-breadcrumb" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">/</span><span aria-current="page">${label}</span></nav>`;
@@ -25,11 +26,12 @@ export function createNativeViews({getProducts,getCategories,getOrders,getUser,o
   const parsed=parseViewRoute(location.hash);
   if(!force&&lastHash===location.hash)return;
   lastHash=location.hash;closeOverlay();$('dialog[open]')?.close();observer.disconnect();
-  active=parsed.view;
+  active=parsed.view;launchView=null;
   storefront.hidden=!!active;host.hidden=!active;
   document.querySelectorAll('[data-native-route]').forEach(a=>{if(a.dataset.nativeRoute===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(!active){document.title='FreshMillers — A little fresher. A lot better.';const id=location.hash.slice(1).split('?')[0]||'home';requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}));return}
   document.title=`${titles[active]} — FreshMillers`;
+  if(active==='product-category/new-launches')launchView=renderNewLaunches(host,{getProducts,card,esc,icon,animate});
   if(active==='our-categories')renderCategories();
   if(active==='the-story')renderStory();
   if(active==='track-order')renderTracking(parsed.order);
@@ -48,7 +50,7 @@ export function createNativeViews({getProducts,getCategories,getOrders,getUser,o
   $('#category-result-count').textContent=`${categories.length} ${categories.length===1?'category':'categories'}`;
   $('#native-category-grid').innerHTML=categories.length?categories.map((c,index)=>{
    const items=products.filter(p=>p.categories.includes(c.id)),p=items.find(p=>p.image);
-   return `<a class="native-category-card reveal" href="#shop" data-category-view="${c.id}" style="--i:${index%6}"><span class="category-photo">${p?`<img src="${esc(p.image)}" alt="" loading="lazy" width="150" height="150">`:icon('leaf')}</span><span class="category-source-name">${esc(c.name)}</span><h2>${esc(labels[c.id]||c.name)}</h2><span class="category-card-bottom">${items.length} products <b aria-hidden="true">+</b></span></a>`;
+   return `<a class="native-category-card reveal" href="${c.id==='new-launches'?'#/product-category/new-launches':'#shop'}" data-category-view="${c.id}" style="--i:${index%6}"><span class="category-photo">${p?`<img src="${esc(p.image)}" alt="" loading="lazy" width="150" height="150">`:icon('leaf')}</span><span class="category-source-name">${esc(c.name)}</span><h2>${esc(labels[c.id]||c.name)}</h2><span class="category-card-bottom">${items.length} products <b aria-hidden="true">+</b></span></a>`;
   }).join(''):`<div class="empty-state"><div class="empty-icon">${icon('search')}</div><h2>No matching categories.</h2><p>Try flour, spices, breakfast or another pantry favourite.</p><button class="button button-outline" data-view-action="clear-category-search">Show all categories</button></div>`;
   animate();
  }
@@ -81,7 +83,7 @@ export function createNativeViews({getProducts,getCategories,getOrders,getUser,o
  document.addEventListener('click',e=>{
   const routeLink=e.target.closest('[data-native-route]');
   if(routeLink&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0){e.preventDefault();navigate(routeLink.dataset.nativeRoute);return}
-  const category=e.target.closest('[data-category-view]');if(category){e.preventDefault();onCategory(category.dataset.categoryView);return}
+  const category=e.target.closest('[data-category-view]');if(category){e.preventDefault();if(category.dataset.categoryView==='new-launches')navigate('product-category/new-launches');else onCategory(category.dataset.categoryView);return}
   const button=e.target.closest('[data-view-action]');if(!button)return;
   const a=button.dataset.viewAction;
   if(a==='clear-category-search'){$('#category-search').value='';renderCategoryCards('')}
@@ -116,5 +118,5 @@ export function createNativeViews({getProducts,getCategories,getOrders,getUser,o
  window.addEventListener('hashchange',()=>route(true));
  route();
  fetch('story-gallery.json').then(r=>{if(!r.ok)throw Error('Gallery not available');return r.json()}).then(data=>{gallery=Array.isArray(data)?data:[];if(active==='the-story')route(false,true)}).catch(()=>{});
- return {navigate,showStorefront,refresh(){if(active)route(false,true)}};
+ return {navigate,showStorefront,refreshCatalog(){if(active==='product-category/new-launches')launchView?.refresh()},refresh(){if(active)route(false,true)}};
 }

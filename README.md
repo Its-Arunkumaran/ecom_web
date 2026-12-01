@@ -12,6 +12,8 @@ Ember Modern is declared as a locally installed font, with Aptos/Segoe UI/Arial 
 
 Cart, exact variant pricing, quantity controls, FRESH10 promo (10%, capped at ₹150), delivery calculation, favorites, product quick view, all category filters, live search, sorting, catalog pagination, sign-up/login, editable profiles, order history and a three-step checkout with confirmation. Data persists under `freshmillers:v1:*` in localStorage. Passwords use PBKDF2-SHA256 with a per-account salt and 100,000 iterations. Dialogs support keyboard focus trapping, Escape and background scroll lock.
 
+Product-card additions morph the grey plus into a lime quantity stepper and fly a cloned thumbnail along a curved path into the header bag icon. Each landing updates the red count badge and pulses the bag. Cart data and steppers update immediately; concurrent flights settle independently. Reduced-motion preferences skip the flight and pulse, and resize/visibility changes clean up active thumbnails without losing cart updates.
+
 As explicitly requested, accounts and checkout are browser-local demonstrations. They do not provide production authentication, email verification, password recovery, multi-device sync, payment collection, stock reservation or shipment. Use fictional details and a password unique to the demo. Shipping and promotion rules are illustrative, not existing brand policies. No orders are sent to the old website. No payment fields are collected.
 
 Before real trading, connect a trusted identity service, server-side prices/inventory/orders, a payment provider, transactional email, fulfillment and approved policies. Never trust client-side prices or order records for real payment processing.

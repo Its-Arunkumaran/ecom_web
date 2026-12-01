@@ -6,11 +6,13 @@ The app bundles the official brand logo and 180 genuine product images with impo
 
 Motion follows the supplied reference's sticky navigation, staggered grids, inline quantity transitions, and soft banner composition using CSS and IntersectionObserver. Reduced-motion preferences are respected. No third-party animation dependency is needed.
 
-The compact stylesheet uses six product columns from 1024px upward (featured, catalog and expanded Favorites), four columns on smaller tablets, three on narrow tablets, and two on phones. Featured content contains six products. Image heights, card controls, section spacing, banners, navigation and dialogs use the same denser scale.
+The responsive stylesheet uses six product columns above 1024px (featured, catalog and Favorites), three columns from 640px through 1024px, and two columns below 640px. Featured content contains six products. Image heights, card controls, section spacing, banners, navigation and dialogs use the same denser scale.
 
 Ember Modern is declared as a locally installed font, with Aptos/Segoe UI/Arial fallbacks. No Ember font file or license was supplied. A licensed webfont can later be added to assets and the `@font-face` rule updated.
 
 ## Demo features
+
+`responsive.css` is the final shared responsive layer: phones below 640px use two product/category columns with 10px gaps; tablets through 1024px use three product columns and two-column information cards; larger screens use six product columns. Phone/tablet navigation uses the menu drawer. Phones have a full-width header search form that searches the local catalog. Phone bag/Favorites/account/quick-view/checkout overlays fill the viewport and include safe-area padding. Inner pages stack appropriately; the Story illustration stays uncropped. Horizontal page overflow is prevented and form controls use readable, zoom-safe sizing.
 
 The shopping bag uses a fixed-height flex drawer with a non-shrinking header/footer and a `min-height: 0; flex: 1; overflow-y: auto` product area. Compact image rows and an expandable promo/price breakdown leave most of the drawer for items. The footer keeps the total and checkout action visible; expanded details are height-constrained on short screens. Quantity and promo updates preserve the list scroll position. Cart styles are scoped to `.cart-drawer`, leaving Favorites and other drawers separate.
 

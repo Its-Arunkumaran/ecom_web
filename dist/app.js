@@ -129,6 +129,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
  }});
 document.addEventListener('change',e=>{if(e.target.matches('[data-variant]')&&e.target.tagName==='SELECT'){selected[e.target.dataset.variant]=Number(e.target.value);renderFeatured();renderCatalog();if(overlay?.type==='favorites')renderFavorites()}if(e.target.id==='sort'){sort=e.target.value;limit=12;renderCatalog()}});
 $('#catalog-search').addEventListener('input',e=>{query=e.target.value;limit=12;renderCatalog()});
+$('#header-search-form').addEventListener('submit',e=>{e.preventDefault();query=$('#header-search-input').value.trim();$('#catalog-search').value=query;category='all';limit=12;renderCatalog();nativeViews.showStorefront('shop');$('#header-search-input').blur()});
 document.addEventListener('submit',async e=>{
  const form=e.target;if(!['promo-form','auth-form','profile-form','checkout-form'].includes(form.id))return;e.preventDefault();const data=Object.fromEntries(new FormData(form));
  if(form.id==='promo-form'){if(data.code.trim().toUpperCase()!=='FRESH10'){$('#promo-error').textContent='That code isn’t available. Try FRESH10 for 10% off, up to ₹150.';return}promo='FRESH10';persistCart();renderCart();toast('A little treat: FRESH10 applied.');}

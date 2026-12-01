@@ -1,0 +1,19 @@
+# FreshMillers storefront
+
+Buildless HTML, CSS and JavaScript ecommerce concept. Run `npm run dev`, then open http://localhost:4173. Run `npm test` for catalog, cart, pricing and filtering checks. Deployment consists of the `dist` directory.
+
+The app bundles the official brand logo and 180 genuine product images with imported descriptions and 488 pack variants. Source provenance is retained locally in `catalog-source.json`; no runtime asset requests or navigation go to the old website. `prepare_catalog.py` is an optional Python standard-library import utility, not required to run the app. The catalog is a snapshot from 1 December 2026, not a live inventory connection.
+
+Motion follows the supplied reference's sticky navigation, staggered grids, inline quantity transitions, and soft banner composition using CSS and IntersectionObserver. Reduced-motion preferences are respected. No third-party animation dependency is needed.
+
+Ember Modern is declared as a locally installed font, with Aptos/Segoe UI/Arial fallbacks. No Ember font file or license was supplied. A licensed webfont can later be added to assets and the `@font-face` rule updated.
+
+## Demo features
+
+Cart, exact variant pricing, quantity controls, FRESH10 promo (10%, capped at ₹150), delivery calculation, favorites, product quick view, all category filters, live search, sorting, catalog pagination, sign-up/login, editable profiles, order history and a three-step checkout with confirmation. Data persists under `freshmillers:v1:*` in localStorage. Passwords use PBKDF2-SHA256 with a per-account salt and 100,000 iterations. Dialogs support keyboard focus trapping, Escape and background scroll lock.
+
+As explicitly requested, accounts and checkout are browser-local demonstrations. They do not provide production authentication, email verification, password recovery, multi-device sync, payment collection, stock reservation or shipment. Use fictional details and a password unique to the demo. Shipping and promotion rules are illustrative, not existing brand policies. No orders are sent to the old website. No payment fields are collected.
+
+Before real trading, connect a trusted identity service, server-side prices/inventory/orders, a payment provider, transactional email, fulfillment and approved policies. Never trust client-side prices or order records for real payment processing.
+
+The HTML/CSS/JS files in `dist/` are the complete deployable application. The parent `audit` directory contains the pre-build route inventory and is not deployed.

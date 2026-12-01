@@ -29,3 +29,8 @@ html,body{max-width:100%;overflow-x:hidden}body{width:100%}img,svg,iframe{max-wi
 @media(width < 640px){.modal:has(>.quick-view){padding:0;overflow:hidden}.modal>.quick-view{height:100%;max-height:100%;overflow:hidden}.quick-details .quick-actions{bottom:0}}
 
 html:has(#overlay-root [role="dialog"]){overflow:hidden}
+
+/* Announcement and navigation stay together above scrolling page content. */
+:root{--site-top-height:95px}body{padding-top:var(--site-top-height)}html{scroll-padding-top:calc(var(--site-top-height) + 12px)}.site-top{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top);background:#123e32}.site-top>.header{position:relative;top:auto}
+@media(max-width:1024px){:root{--site-top-height:93px}}
+@media(width < 640px){:root{--site-top-height:137px}}

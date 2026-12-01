@@ -32,5 +32,5 @@ html:has(#overlay-root [role="dialog"]){overflow:hidden}
 
 /* Announcement and navigation stay together above scrolling page content. */
 :root{--site-top-height:95px}body{padding-top:var(--site-top-height)}html{scroll-padding-top:calc(var(--site-top-height) + 12px)}.site-top{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top);background:#123e32}.site-top>.header{position:relative;top:auto}
-@media(max-width:1024px){:root{--site-top-height:93px}}
-@media(width < 640px){:root{--site-top-height:137px}}
+@media(max-width:1024px){:root{--site-top-height:93px}.mobile-header-search{display:none}}
+@media(width < 640px){:root{--site-top-height:87px}}

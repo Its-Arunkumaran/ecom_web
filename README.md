@@ -12,6 +12,8 @@ Ember Modern is declared as a locally installed font, with Aptos/Segoe UI/Arial 
 
 ## Demo features
 
+The shopping bag uses a fixed-height flex drawer with a non-shrinking header/footer and a `min-height: 0; flex: 1; overflow-y: auto` product area. Compact image rows and an expandable promo/price breakdown leave most of the drawer for items. The footer keeps the total and checkout action visible; expanded details are height-constrained on short screens. Quantity and promo updates preserve the list scroll position. Cart styles are scoped to `.cart-drawer`, leaving Favorites and other drawers separate.
+
 New Launches (`#/product-category/new-launches`) is a dedicated native collection of the eight reference products and their original two pack variants/prices. It shares live card rendering and cart/favorites/quick-view behavior with the main catalog, with independent collection search, price/name sorting, empty-state reset. Header, footer, mobile drawer and category directory link to this view. All product data and images stay local.
 
 The Story route includes the three requested editorial sections with adapted brand-history copy in `story-content.js`. Its official farm-to-store illustration is served locally and shown uncropped as a static showcase after the photo gallery, immediately before the footer navigation. It has no hover effect, action label or enlargement dialog. The six-photo gallery remains available.

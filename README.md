@@ -12,7 +12,7 @@ Ember Modern is declared as a locally installed font, with Aptos/Segoe UI/Arial 
 
 ## Demo features
 
-New Launches (`#/product-category/new-launches`) is a dedicated native collection of the eight reference products and their original two pack variants/prices. It shares live card rendering and cart/favorites/quick-view behavior with the main catalog, with independent collection search, price/name sorting, availability filtering and empty-state reset. Header, footer, mobile drawer and category directory link to this view. All product data and images stay local.
+New Launches (`#/product-category/new-launches`) is a dedicated native collection of the eight reference products and their original two pack variants/prices. It shares live card rendering and cart/favorites/quick-view behavior with the main catalog, with independent collection search, price/name sorting, empty-state reset. Header, footer, mobile drawer and category directory link to this view. All product data and images stay local.
 
 The Story route includes the three requested editorial sections with adapted brand-history copy in `story-content.js`. Its official farm-to-store illustration is served locally and shown uncropped as a static showcase after the photo gallery, immediately before the footer navigation. It has no hover effect, action label or enlargement dialog. The six-photo gallery remains available.
 

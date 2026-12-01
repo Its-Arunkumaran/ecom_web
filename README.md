@@ -12,6 +12,8 @@ Ember Modern is declared as a locally installed font, with Aptos/Segoe UI/Arial 
 
 ## Demo features
 
+The mobile/tablet navigation drawer has a compact eight-route icon list, current-page lime highlight, logo header and pinned Account/Sign In and Saved Favorites shortcuts. It contains no secondary category grid. At common portrait phone sizes down to 320×568 the menu fits without scrolling; a constrained scroll area remains available for shorter landscape screens and enlarged text. Escape, focus trapping and native route transitions are preserved.
+
 `responsive.css` is the final shared responsive layer: phones below 640px use two product/category columns with 10px gaps; tablets through 1024px use three product columns and two-column information cards; larger screens use six product columns. Phone/tablet navigation uses the menu drawer. Phones have a full-width header search form that searches the local catalog. Phone bag/Favorites/account/quick-view/checkout overlays fill the viewport and include safe-area padding. Inner pages stack appropriately; the Story illustration stays uncropped. Horizontal page overflow is prevented and form controls use readable, zoom-safe sizing.
 
 The shopping bag uses a fixed-height flex drawer with a non-shrinking header/footer and a `min-height: 0; flex: 1; overflow-y: auto` product area. Compact image rows and an expandable promo/price breakdown leave most of the drawer for items. The footer keeps the total and checkout action visible; expanded details are height-constrained on short screens. Quantity and promo updates preserve the list scroll position. Cart styles are scoped to `.cart-drawer`, leaving Favorites and other drawers separate.

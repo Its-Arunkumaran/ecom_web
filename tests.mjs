@@ -61,6 +61,17 @@ import {REFERENCE_CATEGORIES,STORES} from './dist/reference-data.js';
 import {FAME_DATA} from './dist/fame-data.js';
 import {filterReviews} from './dist/wall-of-fame.js';
 import {launchProducts} from './dist/new-launches.js';
+import {menuItems} from './dist/mobile-navigation.js';
+
+test('mobile navigation exposes eight native destinations and one active page',()=>{
+ const items=menuItems('#/track-order?order=FM-123');
+ assert.equal(items.length,8);assert.equal(new Set(items.map(i=>i.href)).size,8);
+ assert.deepEqual(items.filter(i=>i.active).map(i=>i.key),['track']);
+ assert.equal(menuItems('')[0].active,true);
+ assert.equal(menuItems('#/product-category/new-launches/').find(i=>i.key==='new').active,true);
+ assert.equal(menuItems('#shop').find(i=>i.key==='shop').active,true);
+ assert.ok(items.every(i=>i.href.startsWith('#')));
+});
 
 test('New Launches matches all eight reference products and starting prices',()=>{
  const expected={'arisi-vadagam-mix':38.7,'ayush-powder':93,'dai-add-on':136.3,'jack-fruit-flour':83.2,'makhana-malt':175.3,'moringa-powder':83.2,'mustard-powder':37,'pana-kilangu-powder':90.3};

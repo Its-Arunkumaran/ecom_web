@@ -1,4 +1,5 @@
 node_modules/
+.netlify/
 .sites/
 *.zip
 catalog-source.json

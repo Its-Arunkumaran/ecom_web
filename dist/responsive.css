@@ -36,6 +36,11 @@ html:has(#overlay-root [role="dialog"]){overflow:hidden}
 @media(width < 640px){:root{--site-top-height:87px}}
 
 /* Center the complete site footer on phones, retaining its two menu columns. */
+.category-section .section-heading>.text-link{white-space:nowrap;flex-shrink:0;max-width:none;display:inline-flex;align-items:center;gap:12px}
+.store-card-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;width:100%}
+.store-card-actions>.store-phone{margin:0;align-self:auto;white-space:nowrap}
+.store-card-actions>.text-link{margin:0;align-self:auto;white-space:nowrap;flex-shrink:0;font-size:12px;gap:10px}
+@media(width < 640px){.category-section .section-heading{flex-wrap:nowrap;align-items:center;gap:12px}.category-section .section-heading>div{min-width:0}.category-section .section-heading>.text-link{font-size:12px;gap:8px}.store-card-actions{gap:10px}.store-card-actions>.store-phone{font-size:14px}.store-card-actions>.text-link{font-size:12px;gap:8px}}
 @media(width < 640px){
  .footer{text-align:center}
  .footer .footer-top{justify-items:center;align-items:start}

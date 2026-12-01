@@ -1,4 +1,4 @@
-export const NATIVE_ROUTES=['our-categories','the-story','track-order','contact-us'];
+export const NATIVE_ROUTES=['our-categories','the-story','track-order','contact-us','wall-of-fame-2'];
 export function parseViewRoute(hash=''){
  const [raw,query='']=hash.replace(/^#/,'').split('?');
  const path=raw.replace(/^\/+|\/+$/g,'');

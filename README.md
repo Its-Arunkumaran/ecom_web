@@ -12,6 +12,8 @@ Ember Modern is declared as a locally installed font, with Aptos/Segoe UI/Arial 
 
 ## Demo features
 
+Wall of Fame (`#/wall-of-fame-2`) imports the reference page's nine reviews, five video thumbnails and YouTube IDs, and ten Instagram post references/captions. Reviews support search and Load more. Videos and social posts open within a keyboard-accessible native modal; closing removes the embedded player. Review content is a static snapshot. YouTube/Instagram availability and sign-in restrictions remain provider-controlled. The page uses the existing Ember Modern/local sans-serif stack, compact emerald/lime styling and scroll reveals. Extraction evidence is retained in the parent audit directory.
+
 Four native hash routes provide the category directory (`#/our-categories`, 18 categories), brand story (`#/the-story`, six approved official photographs with a keyboard-accessible lightbox), order lookup (`#/track-order`, order ID plus billing email), and store/contact view (`#/contact-us`, seven listed stores, phone links, store search and embedded Google Maps). Header, footer and mobile drawer navigation stay inside the application. Sections use scroll reveals with reduced-motion support.
 
 Tracking reads orders saved in this browser and clearly distinguishes demo confirmation from payment or shipment. Contact drafts and inquiry receipts are saved locally; the form does not send messages. Store phone links are the real-contact option. Reference content and addresses are a snapshot, not a live integration.

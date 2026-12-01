@@ -1,3 +1,4 @@
+import {renderWallOfFame} from './wall-of-fame.js';
 import {REFERENCE_CATEGORIES,STORES,MILESTONES} from './reference-data.js';
 import {parseViewRoute,findTrackedOrder,searchStores,validateInquiry} from './view-utils.js';
 
@@ -5,13 +6,13 @@ export function createNativeViews({getProducts,getCategories,getOrders,getUser,o
  const host=document.querySelector('#native-views'),storefront=document.querySelector('#storefront-view');
  const $=(s,root=host)=>root.querySelector(s);
  let active=null,lastHash=null,gallery=[],photoIndex=0,selectedStore=STORES[0].id;
- const titles={'our-categories':'Our pantry','the-story':'Our story','track-order':'Track your order','contact-us':'Our stores & contact'};
+ const titles={'our-categories':'Our pantry','the-story':'Our story','track-order':'Track your order','contact-us':'Our stores & contact','wall-of-fame-2':'Wall of Fame'};
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});
  const date=value=>new Date(value).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
  const breadcrumb=label=>`<nav class="view-breadcrumb" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">/</span><span aria-current="page">${label}</span></nav>`;
  const heading=(label,title,description)=>`<header class="view-heading reveal"><p class="eyebrow">${label}</p><h1 tabindex="-1">${title}</h1><p>${description}</p></header>`;
  function animate(){host.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}
- function navigate(view){const hash='#/'+view;if(location.hash!==hash)location.hash=hash;route(true)}
+ function navigate(view){closeOverlay();const hash='#/'+view;if(location.hash!==hash)location.hash=hash;route(true)}
  function showStorefront(anchor='shop',focusSearch=false){
   host.hidden=true;storefront.hidden=false;active=null;
   if(location.hash!=='#'+anchor)location.hash=anchor;
@@ -32,6 +33,7 @@ export function createNativeViews({getProducts,getCategories,getOrders,getUser,o
   if(active==='the-story')renderStory();
   if(active==='track-order')renderTracking(parsed.order);
   if(active==='contact-us')renderContact();
+  if(active==='wall-of-fame-2')renderWallOfFame(host,{esc,icon,animate});
   animate();window.scrollTo({top:0,behavior:'instant'});
   if(focus)$('h1')?.focus({preventScroll:true});
  }

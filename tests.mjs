@@ -58,6 +58,22 @@ test('flight ends at the cart icon with shrinking and fading along a curved path
 });
 import {parseViewRoute,findTrackedOrder,searchStores,validateInquiry} from './dist/view-utils.js';
 import {REFERENCE_CATEGORIES,STORES} from './dist/reference-data.js';
+import {FAME_DATA} from './dist/fame-data.js';
+import {filterReviews} from './dist/wall-of-fame.js';
+
+test('Wall of Fame preserves the complete imported review and media collection',async()=>{
+ assert.equal(parseViewRoute('#/wall-of-fame-2').view,'wall-of-fame-2');
+ assert.equal(FAME_DATA.reviews.length,9);assert.equal(FAME_DATA.videos.length,5);assert.equal(FAME_DATA.posts.length,10);
+ assert.equal(new Set(FAME_DATA.videos.map(v=>v.id)).size,5);
+ for(const video of FAME_DATA.videos){assert.match(video.id,/^[\w-]{11}$/);await access(new URL('./dist/'+video.image,import.meta.url))}
+ for(const post of FAME_DATA.posts)assert.match(post.code,/^[\w-]+$/);
+});
+test('review search matches imported names and feedback without altering the snapshot',()=>{
+ assert.equal(filterReviews(FAME_DATA.reviews,' PARKING ')[0].name,'sricharan s');
+ assert.equal(filterReviews(FAME_DATA.reviews,'vasumathy').length,1);
+ assert.equal(filterReviews(FAME_DATA.reviews,'no-matching-review').length,0);
+ assert.equal(filterReviews(FAME_DATA.reviews,'').length,9);
+});
 
 test('native routes accept reloadable hashes and order confirmation deep links',()=>{
  assert.deepEqual(parseViewRoute('#/track-order/?order=FM-123'),{view:'track-order',order:'FM-123'});
